@@ -1,0 +1,32 @@
+[
+  {
+    "file": "sample_images/India_56.jpg",
+    "actual_hb": 8.800000190734863,
+    "expected_pred_gdl": 11.237
+  },
+  {
+    "file": "sample_images/India_78.jpg",
+    "actual_hb": 10.300000190734863,
+    "expected_pred_gdl": 10.194
+  },
+  {
+    "file": "sample_images/Italy_73.jpg",
+    "actual_hb": 12.300000190734863,
+    "expected_pred_gdl": 13.451
+  },
+  {
+    "file": "sample_images/Italy_76.jpg",
+    "actual_hb": 13.699999809265137,
+    "expected_pred_gdl": 14.958
+  },
+  {
+    "file": "sample_images/India_39.jpg",
+    "actual_hb": 15.199999809265137,
+    "expected_pred_gdl": 11.548
+  },
+  {
+    "file": "sample_images/Italy_86.jpg",
+    "actual_hb": 16.899999618530273,
+    "expected_pred_gdl": 13.686
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "model": "EfficientNet-B0 (ImageNet-pretrained, fine-tuned for Hb regression)",
+  "onnx_file": "best_hemoglobin_model.onnx",
+  "input": {
+    "name": "image",
+    "shape": [
+      "batch",
+      3,
+      224,
+      224
+    ],
+    "dtype": "float32",
+    "preprocessing": "RGB -> resize to 224x224 (squash, no crop, bicubic/high quality) -> /255 -> (x-mean)/std -> NCHW"
+  },
+  "imagenet_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "output": {
+    "name": "hb_gdl",
+    "shape": [
+      "batch",
+      1
+    ],
+    "unit": "g/dL"
+  },
+  "error_range": {
+    "half_width_80pct_gdl": 2.5,
+    "half_width_90pct_gdl": 3.08,
+    "n_residuals": 66,
+    "note": "Empirical absolute-error percentiles on 33 validation + 33 test subjects; approximate, not a calibrated confidence."
+  },
+  "training_hb_range_gdl": [
+    7.0,
+    17.4
+  ],
+  "test_metrics": {
+    "MAE": 1.39,
+    "RMSE": 1.817,
+    "R2": 0.378,
+    "Pearson_r": 0.617
+  },
+  "disclaimer": "Research prototype. Not a medical device. Do not use to diagnose or rule out anemia."
+}

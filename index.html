@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A research prototype that estimates hemoglobin from an eye conjunctiva photo using an ONNX model in your browser.">
+  <title>FerraNova — Hemoglobin estimate from an eye photo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="app.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="cell-field" id="cellField" aria-hidden="true"></div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-logo" href="#home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>FERRANOVA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#estimate">Estimate</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#model-data">Model data</a>
+        <a href="#estimate" class="nav-cta">Try the estimator</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1 class="hero-headline">
+        <span class="typed-wrapper">
+          <span id="typed-text"></span><span class="cursor" aria-hidden="true">|</span>
+        </span>
+        <span class="source-tag">— <span class="src-link">FERRANOVA</span></span>
+      </h1>
+
+      <p class="hero-sub">A research prototype for estimating hemoglobin from an eye photo.<br><strong>Your image stays on this device.</strong></p>
+
+      <div class="hero-actions" id="estimate">
+        <form id="estimate-form" class="estimate-form">
+          <label class="upload-label" for="image-file">Choose a conjunctiva photo</label>
+          <p class="upload-hint">Select an image or use your phone camera. The model does not verify that the photo shows an eye.</p>
+          <input id="image-file" name="image" type="file" accept="image/*" capture="environment">
+          <img id="preview" alt="Preview of the selected image" hidden>
+          <button id="estimate-button" class="btn-primary" type="submit" disabled>Estimate hemoglobin</button>
+          <p id="status" role="status" aria-live="polite">Loading model and metadata…</p>
+        </form>
+        <a href="#how-it-works" class="btn-ghost">See how it works</a>
+      </div>
+
+      <section id="result" class="estimate-result" aria-live="polite" hidden>
+        <p class="section-label">YOUR ESTIMATE</p>
+        <p id="estimate-value" class="estimate-value"></p>
+        <p id="estimate-range" class="estimate-copy"></p>
+        <p id="agreement" class="estimate-copy"></p>
+        <ul id="quality-warnings" class="quality-warnings"></ul>
+        <p id="training-range-note" class="estimate-copy"></p>
+      </section>
+
+      <div class="hb-scale" role="img" aria-label="Hemoglobin range represented in model training data">
+        <div class="hb-scale-label-row">
+          <span class="hb-scale-eyebrow">MODEL TRAINING RANGE</span>
+          <span class="hb-scale-unit">g/dL</span>
+        </div>
+        <div class="hb-scale-bar">
+          <div class="hb-band hb-training" style="--w:100%">
+            <span id="training-scale-label">Loading training range…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <section class="mission" id="anemia">
+    <div class="mission-inner">
+      <div class="section-label">ABOUT THIS ESTIMATE</div>
+      <h2 class="mission-title">A useful signal.<br>A limited tool.<br>Not a diagnosis.</h2>
+      <div class="mission-grid">
+        <article class="mission-card">
+          <h3>It returns a number for any image</h3>
+          <p>The model does not identify eyes or confirm that the image contains conjunctiva. Use an appropriate eye photo; unrelated images can still produce a plausible-looking number.</p>
+        </article>
+        <article class="mission-card">
+          <h3>Agreement is only a basic check</h3>
+          <p>The app compares predictions from the original and a horizontally flipped image. Disagreement is a warning, not a calibrated measure of confidence or accuracy.</p>
+        </article>
+        <article class="mission-card">
+          <h3>Photo conditions matter</h3>
+          <p>Lighting, blur, camera processing, and the capture setup can affect the result. Ordinary phone photos may be unreliable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-section" id="how-it-works">
+    <div class="how-inner">
+      <div class="section-label">HOW FERRANOVA WORKS</div>
+      <h2 class="how-title">Choose a photo.<br>Run it in-browser.<br>Review the estimate.</h2>
+      <p class="how-sub">The ONNX model runs in your browser after its model and runtime files load. The selected photo is processed on your device and is not uploaded.</p>
+
+      <div class="how-grid">
+        <article class="how-step">
+          <div class="how-step-num">01</div>
+          <div class="how-step-visual">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen capture-screen">
+                <div class="photo-symbol" aria-hidden="true">
+                  <span class="photo-eye"></span>
+                </div>
+                <div class="phone-caption">SELECT AN<br>IMAGE</div>
+              </div>
+            </div>
+          </div>
+          <h3>Choose a photo</h3>
+          <p>Select an eye conjunctiva photo or capture one on a supported phone. The app shows a preview before you run the estimate.</p>
+        </article>
+
+        <article class="how-step">
+          <div class="how-step-num">02</div>
+          <div class="how-step-visual">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen analyze-screen">
+                <div class="analyze-ring"></div>
+                <div class="analyze-label">ANALYZING<br><span>IN YOUR BROWSER</span></div>
+              </div>
+            </div>
+          </div>
+          <h3>Run the model</h3>
+          <p>The image is resized and normalized in the browser, then evaluated by the ONNX model. No image upload or app backend is used.</p>
+        </article>
+
+        <article class="how-step">
+          <div class="how-step-num">03</div>
+          <div class="how-step-visual">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen result-screen">
+                <div class="result-title">ESTIMATED RESULT</div>
+                <div class="result-band">Hb · g/dL</div>
+                <div class="mini-scale">
+                  <div class="mini-seg mini-severe"></div>
+                  <div class="mini-seg mini-moderate"></div>
+                  <div class="mini-seg mini-mild"></div>
+                  <div class="mini-seg mini-normal"></div>
+                </div>
+                <div class="result-note">RESEARCH USE ONLY</div>
+              </div>
+            </div>
+          </div>
+          <h3>Review the result</h3>
+          <p>Review the estimate, an empirical error range, image-quality warnings, and whether the flipped-image predictions agree.</p>
+        </article>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Research prototype, not a medical device.</strong> Do not use this estimate to diagnose or rule out anemia. Seek appropriate clinical testing and advice for health concerns.
+      </div>
+    </div>
+  </section>
+
+  <section class="learn-section" id="limitations">
+    <div class="learn-inner">
+      <div class="section-label">UNDERSTANDING THE OUTPUT</div>
+      <h2 class="learn-title">What the numbers mean.</h2>
+
+      <div class="learn-grid">
+        <article class="learn-table-card">
+          <h3>Empirical error range</h3>
+          <p id="range-summary" class="learn-copy">Loading model information…</p>
+          <p class="learn-copy">This is an observed range from validation and test data, not a confidence percentage or a guarantee for an individual result.</p>
+        </article>
+
+        <article class="learn-list-card">
+          <h3>Training Hb range</h3>
+          <p id="training-summary" class="learn-copy">Loading model information…</p>
+          <p class="learn-copy">Estimates outside this range are beyond Hb values represented in the training data.</p>
+        </article>
+
+        <article class="learn-list-card">
+          <h3>Model limitations</h3>
+          <p id="disclaimer" class="learn-copy">Loading model information…</p>
+          <p class="learn-copy">The model was trained on photos from one phone with a light-controlling attachment, so ordinary phone photos may be unreliable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="data-section" id="model-data">
+    <div class="data-inner">
+      <div class="section-label">THE MODEL</div>
+      <h2 class="data-title">Validation and test metrics.</h2>
+      <p class="data-sub">These are dataset-level evaluation metrics from the supplied model metadata. They are not confidence scores and do not predict the accuracy of an individual estimate.</p>
+
+      <div class="hero-stat-bar data-stat-bar">
+        <div class="stat">
+          <span id="metric-mae" class="stat-num">—</span>
+          <span class="stat-label">MAE · g/dL</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span id="metric-rmse" class="stat-num">—</span>
+          <span class="stat-label">RMSE · g/dL</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span id="metric-r2" class="stat-num">—</span>
+          <span class="stat-label">R²</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-glow"></div>
+      <p class="cta-eyebrow">THE RESEARCH PROTOTYPE</p>
+      <h2 class="cta-headline">An estimate starts with a photo.</h2>
+      <p class="cta-body">Images are processed on your device. The result is a research estimate only; it is not a diagnosis and cannot rule out anemia.</p>
+      <a href="#estimate" class="btn-primary btn-large">Try the estimator</a>
+      <p class="cta-note">ONNX model · Browser-based inference · No image upload</p>
+    </div>
+  </section>
+
+  <section id="self-test" class="self-test-section" hidden>
+    <div class="learn-inner">
+      <div class="section-label">DEVELOPER CHECK</div>
+      <h2 class="learn-title">Model self-test.</h2>
+      <p id="self-test-status" role="status" aria-live="polite"></p>
+      <div class="self-test-table-wrap">
+        <table class="self-test-table">
+          <thead>
+            <tr>
+              <th scope="col">File</th>
+              <th scope="col">Expected (g/dL)</th>
+              <th scope="col">Browser (g/dL)</th>
+              <th scope="col">Absolute difference</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="self-test-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">FERRANOVA</div>
+      <p class="footer-note">Images are processed on this device and are not uploaded. The model does not verify that a photo shows an eye. This is a research prototype and not a diagnostic device.</p>
+      <p class="footer-copy">For research and educational use only.</p>
+    </div>
+  </footer>
+</body>
+</html>
