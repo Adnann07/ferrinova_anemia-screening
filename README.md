@@ -52,3 +52,12 @@ This is a research prototype, not a medical device, and must not be used to
 diagnose or rule out anemia. Typical error is about 1.5 g/dL. It was trained on
 photos from one phone with a light-controlling attachment, so ordinary phone
 photos may be unreliable. The model does not verify that a photo shows an eye.
+
+## Frontend assistance
+
+GitHub Copilot was used to help design and implement the frontend. The specific
+underlying AI model was not specified in the project information.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
