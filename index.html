@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A research prototype that estimates hemoglobin from an eye conjunctiva photo using an ONNX model in your browser.">
-  <title>FerraNova — Hemoglobin estimate from an eye photo</title>
+  <meta name="description" content="FerriNova is a research prototype that estimates hemoglobin from an eye conjunctiva photo using an ONNX model in your browser.">
+  <title>FerriNova — Hemoglobin estimate from an eye photo</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
   <script src="app.js" defer></script>
@@ -19,12 +19,13 @@
     <nav class="nav" aria-label="Main navigation">
       <a class="nav-logo" href="#home">
         <span class="logo-mark" aria-hidden="true"></span>
-        <span>FERRANOVA</span>
+        <span>FERRINOVA</span>
       </a>
       <div class="nav-links">
         <a href="#estimate">Estimate</a>
         <a href="#how-it-works">How it works</a>
         <a href="#model-data">Model data</a>
+        <a href="#mobile-app">Mobile app</a>
         <a href="#estimate" class="nav-cta">Try the estimator</a>
       </div>
     </nav>
@@ -34,7 +35,7 @@
         <span class="typed-wrapper">
           <span id="typed-text"></span><span class="cursor" aria-hidden="true">|</span>
         </span>
-        <span class="source-tag">— <span class="src-link">FERRANOVA</span></span>
+        <span class="source-tag">— <span class="src-link">FERRINOVA</span></span>
       </h1>
 
       <p class="hero-sub">A research prototype for estimating hemoglobin from an eye photo.<br><strong>Your image stays on this device.</strong></p>
@@ -102,7 +103,7 @@
 
   <section class="how-section" id="how-it-works">
     <div class="how-inner">
-      <div class="section-label">HOW FERRANOVA WORKS</div>
+      <div class="section-label">HOW FERRINOVA WORKS</div>
       <h2 class="how-title">Choose a photo.<br>Run it in-browser.<br>Review the estimate.</h2>
       <p class="how-sub">The ONNX model runs in your browser after its model and runtime files load. The selected photo is processed on your device and is not uploaded.</p>
 
@@ -220,6 +221,36 @@
     </div>
   </section>
 
+  <section class="mobile-section" id="mobile-app">
+    <div class="mobile-inner">
+      <div class="mobile-copy">
+        <div class="section-label">FERRINOVA MOBILE APP</div>
+        <h2 class="mobile-title">Predictions beyond a connection.</h2>
+        <p class="mobile-sub">Download the FerriNova mobile app to enable offline mode. Once offline mode is enabled, you can run haemoglobin predictions without an internet connection.</p>
+        <ul class="mobile-list">
+          <li>Download the FerriNova app when it becomes available</li>
+          <li>Enable offline mode from the app settings</li>
+          <li>Use the on-device model to review haemoglobin estimates</li>
+        </ul>
+        <button class="btn-primary mobile-download" type="button" disabled>Download app — coming soon</button>
+      </div>
+      <div class="mobile-device" aria-hidden="true">
+        <div class="mobile-device-notch"></div>
+        <div class="mobile-device-screen">
+          <span class="mobile-device-brand">FERRINOVA</span>
+          <div class="mobile-device-status">
+            <span class="offline-dot"></span>
+            Offline mode
+          </div>
+          <div class="mobile-device-result">
+            <span>Hb estimate</span>
+            <strong>— g/dL</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cta-section">
     <div class="cta-inner">
       <div class="cta-glow"></div>
@@ -255,7 +286,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-logo">FERRANOVA</div>
+      <div class="footer-logo">FERRINOVA</div>
       <p class="footer-note">Images are processed on this device and are not uploaded. The model does not verify that a photo shows an eye. This is a research prototype and not a diagnostic device.</p>
       <p class="footer-copy">For research and educational use only.</p>
     </div>

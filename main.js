@@ -1,5 +1,5 @@
 /* ============================================
-   MAIN.JS — FerraNova Landing Page
+   MAIN.JS — FerriNova Landing Page
    ============================================ */
 
 /* ===== FORCE SCROLL TO TOP ON RELOAD ===== */

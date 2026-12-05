@@ -1,12 +1,26 @@
-# Browser Hb estimate
+# FerriNova Browser Hb estimate
 
 This is a static, browser-only hemoglobin photo estimator. The ONNX model runs
 locally in the browser; the app does not upload user-selected images.
 
+## Live deployment
+
+FerriNova is deployed on Vercel at:
+<https://ferrinova-haemoglobin.vercel.app/>
+
+## Model and training notebook
+
+The deployed browser app uses the ONNX model
+[`best_hemoglobin_model.onnx`](best_hemoglobin_model.onnx). It loads locally
+through ONNX Runtime Web and is not sent to a server for inference.
+
+The model training and experimental work are documented in the Kaggle notebook:
+<https://www.kaggle.com/code/adnannn07/ferrinova-conjuntiva>
+
 ## Project structure
 
 - `index.html`, `app.js`, `main.js`, and `style.css` are the app. `style.css`
-  and `main.js` provide the FerraNova landing-page styling and interactions;
+  and `main.js` provide the FerriNova landing-page styling and interactions;
   `app.js` handles image preprocessing and ONNX inference.
 - `best_hemoglobin_model.onnx` and `model_meta.json` are the model and its
   preprocessing/reporting metadata.
@@ -41,10 +55,12 @@ and compare with the training pipeline. In the current browser run, five samples
 passed and `India_78.jpg` differed by just over the 0.3 g/dL tolerance, likely
 because the browser's high-quality canvas resize differs from training.
 
-## Vercel
+## Deployment
 
-Deploy as a static site: use no build command and set the project root as the
-output directory. No backend, database, or build step is required.
+The live website is hosted on Vercel at
+<https://ferrinova-haemoglobin.vercel.app/>. It can also be deployed as a static
+site: use no build command and set the project root as the output directory.
+No backend, database, or build step is required.
 
 ## Limitations
 
